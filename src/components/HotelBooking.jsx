@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -127,7 +126,7 @@ function HotelBooking() {
             <p>Check-in: {confirmation.checkIn}</p>
             <p>Check-out: {confirmation.checkOut}</p>
             <p>Duration: {confirmation.nights} nights</p>
-            <p>Guests: {confirmation.adults} adults</p>
+            <p>Guests: {confirmation.adults}</p>
             <p>Rooms: {confirmation.rooms}</p>
             <h3>
               Total: ₹{confirmation.totalPrice.toLocaleString("en-IN")}
@@ -199,7 +198,7 @@ function HotelBooking() {
 
               <div className="booking-date-grid">
                 <div className="booking-field">
-                  <label htmlFor="adults">Adults</label>
+                  <label htmlFor="adults">Guests</label>
                   <select
                     id="adults"
                     value={adults}
@@ -207,7 +206,7 @@ function HotelBooking() {
                   >
                     {[1, 2, 3, 4, 5, 6].map((number) => (
                       <option key={number} value={number}>
-                        {number} {number === 1 ? "adult" : "adults"}
+                        {number} {number === 1 ? "guest" : "guests"}
                       </option>
                     ))}
                   </select>
