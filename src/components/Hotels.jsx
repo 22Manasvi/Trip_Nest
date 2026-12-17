@@ -1,6 +1,3 @@
-
-
-
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
@@ -245,6 +242,7 @@ const hotelCountries = {
   Manali: "India", Jaipur: "India", Udaipur: "India", Rishikesh: "India", Ladakh: "India",
   Mumbai: "India", Agra: "India", Varanasi: "India", Phuket: "Thailand", Singapore: "Singapore",
   "Cape Town": "South Africa", London: "United Kingdom", Bengaluru: "India", Chandigarh: "India", "New Delhi": "India",
+
 };
 
 const availableAmenities = ["Wi-Fi", "Breakfast", "Pool"];
@@ -289,9 +287,9 @@ function HotelCard({ hotel }) {
         </div>
 
         <div className="deal-price">
-          <span>2 nights</span>
-          <del>₹{(original * 2).toLocaleString("en-IN")}</del>
-          <strong>₹{(hotel.price * 2).toLocaleString("en-IN")}</strong>
+          <span>Per nights</span>
+          <del>₹{original.toLocaleString("en-IN")}</del>
+          <strong>₹{hotel.price.toLocaleString("en-IN")}</strong>
         </div>
 
         <p className="hotel-card-amenities">
