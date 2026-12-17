@@ -1,6 +1,4 @@
 
-
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import destinations from "../data/destination";
@@ -8,28 +6,36 @@ import { useApp } from "../context/AppContext";
 
 export default function Packages({ fullPage = false }) {
   const [query, setQuery] = useState("");
+
   const navigate = useNavigate();
+
   const { addToCart, toggleWishlist, isWishlisted } = useApp();
 
-  const packages = destinations.flatMap((d) =>
-    (d.packages || []).map((p) => ({
-      ...p,
-      id: `${d.id}-${p.name}` ,
-      destinationId: d.id,
-      destination: d.name,
-      country: d.country,
-      image: d.image,
-    }))
-  );
+  // Get all packages from different destinations
+  const packages = destinations
+    .map((d) =>
+      (d.packages || []).map((p) => ({
+        ...p,
+        id: `${d.id}-${p.name}`,
+        destinationId: d.id,
+        destination: d.name,
+        country: d.country,
+        image: d.image,
+      }))
+    )
+    .reduce((acc, curr) => acc.concat(curr), []);
 
+  // Search and filter packages
   const filtered = packages.filter((p) =>
     (p.name + " " + p.destination)
       .toLowerCase()
       .includes(query.toLowerCase())
   );
 
+  // Show all packages or only first six
   const visible = fullPage ? filtered : filtered.slice(0, 6);
 
+  // Book a package
   const book = (p) => {
     const user = JSON.parse(
       localStorage.getItem("tripnest_current_user") || "null"
@@ -59,11 +65,13 @@ export default function Packages({ fullPage = false }) {
       "tripnest_bookings",
       JSON.stringify(bookings)
     );
+
     window.dispatchEvent(new Event("tripnest-bookings"));
 
     alert("Package saved to My Bookings!");
   };
 
+  // Open package details
   const openPackage = (p) => {
     navigate(
       `/packages/${p.destinationId}/${encodeURIComponent(p.name)}`
@@ -109,6 +117,7 @@ export default function Packages({ fullPage = false }) {
             key={p.destinationId + p.name + i}
           >
             <img src={p.image} alt={p.name} />
+
             <div className="package-overlay" />
 
             <div className="package-content">
@@ -133,8 +142,27 @@ export default function Packages({ fullPage = false }) {
                   View Package Details →
                 </button>
 
-                <button className="package-save" aria-label="Save package" title={isWishlisted(p.id) ? "Remove from wishlist" : "Save to wishlist"} onClick={() => toggleWishlist(p)}>{isWishlisted(p.id) ? "♥" : "♡"}</button>
-                <button className="package-save" title="Add to trip cart" onClick={() => { addToCart(p); }}>＋ Cart</button>
+                <button
+                  className="package-save"
+                  aria-label="Save package"
+                  title={
+                    isWishlisted(p.id)
+                      ? "Remove from wishlist"
+                      : "Save to wishlist"
+                  }
+                  onClick={() => toggleWishlist(p)}
+                >
+                  {isWishlisted(p.id) ? "♥" : "♡"}
+                </button>
+
+                <button
+                  className="package-save"
+                  title="Add to trip cart"
+                  onClick={() => addToCart(p)}
+                >
+                  ＋ Cart
+                </button>
+
                 <button
                   className="package-book"
                   onClick={() => book(p)}
